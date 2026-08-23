@@ -57,3 +57,61 @@ ggplot(attrition, aes(x = MonthlyIncome, y = Attrition, fill = Attrition)) +
   )
 ```
 
+```{r}
+logistic_reg()
+```
+
+```{r}
+logistic_reg() |>
+set_engine("glm")
+```
+
+```{r}
+logistic_reg() |>
+set_engine("glm") |>
+fit(Attrition ~ MonthlyIncome, data = attrition)
+```
+
+
+```{r}
+logistic_reg() |>
+set_engine("glm") |>
+fit(Attrition ~ MonthlyIncome, data = attrition) |>
+tidy(conf.int = TRUE) |>
+select(term, estimate, conf.low, conf.high)
+```
+
+```{r}
+logistic_reg() |>
+set_engine("glm") |>
+fit(Attrition ~ MonthlyIncome + YearsAtCompany, data = attrition) |>
+tidy(conf.int = TRUE) |>
+select(term, estimate, conf.low, conf.high)
+```
+
+
+```{r}
+logistic_reg() |>
+set_engine("glm") |>
+fit(Attrition ~ MonthlyIncome + YearsAtCompany + Department, data = attrition) |>
+tidy(conf.int = TRUE) |>
+select(term, estimate, conf.low, conf.high)
+```
+
+
+```{r}
+logistic_reg() |>
+set_engine("glm") |>
+fit(Attrition ~ MonthlyIncome + YearsAtCompany + OverTime, data = attrition) |>
+tidy(conf.int = TRUE) |>
+select(term, estimate, conf.low, conf.high)
+```
+
+
+```{r}
+mod_logistic <- logistic_reg() |>
+set_engine("glm") |>
+fit(Attrition ~ MonthlyIncome + YearsAtCompany + OverTime, data = attrition)
+
+mod_logistic
+```
