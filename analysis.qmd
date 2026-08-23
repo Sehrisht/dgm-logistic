@@ -109,6 +109,7 @@ select(term, estimate, conf.low, conf.high)
 
 
 ```{r}
+#| cache: true
 mod_logistic <- logistic_reg() |>
 set_engine("glm") |>
 fit(Attrition ~ MonthlyIncome + YearsAtCompany + OverTime, data = attrition)
