@@ -133,3 +133,49 @@ mutate(across(where(is.numeric), \(x) round(x, 3)))
 Employees who work overtime have odds of leaving that are about 3.98 times the odds for employees who don’t, holding income and tenure fixed — an increase of roughly 298%, with a 95% confidence interval of about 196% to 434%.
 Employees earn­ing $1,000 more per month have odds of leaving that are about 0.897 times the odds for employees earning $1,000 less, holding overtime status and tenure fixed — a decrease of roughly 10.3% in the odds of leaving.
 
+```{r}
+predictions(mod_logistic,
+newdata = data.frame(MonthlyIncome = 4000, YearsAtCompany = 3, OverTime = "No"),
+type = "class")
+```
+
+
+```{r}
+predictions(mod_logistic,
+newdata = data.frame(MonthlyIncome = 4000, YearsAtCompany = 3, OverTime = "No"),
+type = "prob")
+```
+
+```{r}
+class(predictions(mod_logistic,
+newdata = data.frame(MonthlyIncome = 4000, YearsAtCompany = 3, OverTime = "No"),
+type = "prob"))
+```
+
+```{r}
+predictions(mod_logistic,
+newdata = data.frame(
+MonthlyIncome = c(4000, 4000),
+YearsAtCompany = c(3, 3),
+OverTime = c("No", "Yes")),
+type = "prob") |>
+filter(group == "Yes")
+```
+
+```{r}
+predictions(mod_logistic,
+newdata = data.frame(
+MonthlyIncome = c(4000, 4000),
+YearsAtCompany = c(3, 3),
+OverTime = c("No", "Yes")),
+type = "prob") |>
+filter(group == "Yes") |>
+as_tibble()
+```
+
+```{r}
+predictions(mod_logistic,
+newdata = attrition[1, c("MonthlyIncome", "YearsAtCompany", "OverTime")],
+type = "prob") |>
+filter(group == "Yes")
+```

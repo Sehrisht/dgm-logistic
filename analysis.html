@@ -12035,6 +12035,57 @@ Residual Deviance: 1161     AIC: 1169</code></pre>
 </div>
 </div>
 <p>Employees who work overtime have odds of leaving that are about 3.98 times the odds for employees who don’t, holding income and tenure fixed — an increase of roughly 298%, with a 95% confidence interval of about 196% to 434%. Employees earn­ing $1,000 more per month have odds of leaving that are about 0.897 times the odds for employees earning $1,000 less, holding overtime status and tenure fixed — a decrease of roughly 10.3% in the odds of leaving.</p>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ Estimate MonthlyIncome YearsAtCompany OverTime
+       No          4000              3       No
+
+Type: class</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ Group Estimate Std. Error    z Pr(&gt;|z|)    S 2.5 % 97.5 % MonthlyIncome
+   No     0.864     0.0128 67.7   &lt;0.001  Inf 0.839  0.889          4000
+   Yes    0.136     0.0128 10.7   &lt;0.001 85.6 0.111  0.161          4000
+ YearsAtCompany OverTime
+              3       No
+              3       No
+
+Type: prob</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] "predictions" "data.frame" </code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code>
+ Group Estimate Std. Error    z Pr(&gt;|z|)     S 2.5 % 97.5 % MonthlyIncome
+   Yes    0.136     0.0128 10.7   &lt;0.001  85.6 0.111  0.161          4000
+   Yes    0.385     0.0281 13.7   &lt;0.001 139.4 0.330  0.440          4000
+ YearsAtCompany OverTime
+              3      No 
+              3      Yes
+
+Type: prob</code></pre>
+</div>
+</div>
+<div class="cell">
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 2 × 13
+  rowid group estimate std.error statistic  p.value s.value conf.low conf.high
+  &lt;int&gt; &lt;fct&gt;    &lt;dbl&gt;     &lt;dbl&gt;     &lt;dbl&gt;    &lt;dbl&gt;   &lt;dbl&gt;    &lt;dbl&gt;     &lt;dbl&gt;
+1     1 Yes      0.136    0.0128      10.7 1.71e-26    85.6    0.111     0.161
+2     2 Yes      0.385    0.0281      13.7 1.09e-42   139.     0.330     0.440
+# ℹ 4 more variables: MonthlyIncome &lt;dbl&gt;, YearsAtCompany &lt;dbl&gt;,
+#   OverTime &lt;chr&gt;, df &lt;dbl&gt;</code></pre>
+</div>
+</div>
 
 </main>
 <!-- /main column -->
