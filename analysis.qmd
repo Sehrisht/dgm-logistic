@@ -116,3 +116,20 @@ fit(Attrition ~ MonthlyIncome + YearsAtCompany + OverTime, data = attrition)
 
 mod_logistic
 ```
+$$
+\log\left(\frac{P(\mathrm{Attrition=Yes})}{1-P(\mathrm{Attrition=Yes})}\right)
+=
+-1.2767
+-0.0001\times\mathrm{MonthlyIncome}
+-0.0454\times\mathrm{YearsAtCompany}
++1.3803\times\mathrm{OverTimeYes}
+$$
+```{r}
+mod_logistic |>
+tidy(conf.int = TRUE, exponentiate = TRUE) |>
+select(term, estimate, conf.low, conf.high) |>
+mutate(across(where(is.numeric), \(x) round(x, 3)))
+```
+Employees who work overtime have odds of leaving that are about 3.98 times the odds for employees who don’t, holding income and tenure fixed — an increase of roughly 298%, with a 95% confidence interval of about 196% to 434%.
+Employees earn­ing $1,000 more per month have odds of leaving that are about 0.897 times the odds for employees earning $1,000 less, holding overtime status and tenure fixed — a decrease of roughly 10.3% in the odds of leaving.
+
