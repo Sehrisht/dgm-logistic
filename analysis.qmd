@@ -1,0 +1,59 @@
+---
+title: "Employee Attrition"
+author: "Shrish Tariq"
+format: html
+execute: 
+  echo: false
+---
+
+```{r}
+#| message: false
+library(tidyverse)
+library(tidymodels)
+library(marginaleffects)
+```
+Loading the attrition dataset
+```{r}
+attrition
+```
+
+```{r}
+attrition |> select(Attrition, MonthlyIncome, YearsAtCompany, OverTime) |>
+  head(10)
+```
+
+```{r}
+library(ggplot2)
+library(dplyr)
+
+# Calculate median income per group for annotation
+medians <- attrition %>%
+  group_by(Attrition) %>%
+  summarise(med = median(MonthlyIncome))
+
+ggplot(attrition, aes(x = MonthlyIncome, y = Attrition, fill = Attrition)) +
+  # Boxplot with a bit of transparency
+  geom_boxplot(alpha = 0.5, outlier.shape = NA, width = 0.5) +
+  # Jittered points to show individual employees
+  geom_jitter(aes(color = Attrition), height = 0.15, alpha = 0.3, size = 1.5) +
+  # Median labels
+  geom_text(data = medians, aes(x = med, label = paste0("$", format(med, big.mark = ","))),
+            y = c(1.4, 2.4), size = 3.5, fontface = "bold", color = "black") +
+  scale_fill_manual(values = c("No" = "#2E86AB", "Yes" = "#E63946")) +
+  scale_color_manual(values = c("No" = "#2E86AB", "Yes" = "#E63946")) +
+  labs(
+    title = "Do Underpaid Employees Leave More Often?",
+    subtitle = "Monthly income distribution by attrition status",
+    x = "Monthly Income ($)",
+    y = NULL,
+    caption = "Each dot represents one employee"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    legend.position = "none",
+    plot.title = element_text(face = "bold", size = 15),
+    plot.subtitle = element_text(color = "gray40"),
+    panel.grid.major.y = element_blank()
+  )
+```
+
