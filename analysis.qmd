@@ -179,3 +179,47 @@ newdata = attrition[1, c("MonthlyIncome", "YearsAtCompany", "OverTime")],
 type = "prob") |>
 filter(group == "Yes")
 ```
+
+```{r}
+predictions(mod_logistic, type = "prob") |>
+  filter(group == "Yes") |>
+  as_tibble() |>
+  nrow()
+```
+
+```{r}
+avg_predictions(mod_logistic, by = "OverTime", type = "prob") |>
+filter(group == "Yes")
+```
+
+```{r}
+predictions(mod_logistic,
+newdata = datagrid(MonthlyIncome = c(3000, 6000, 9000)),
+type = "prob") |>
+filter(group == "Yes")
+```
+
+```{r}
+library(marginaleffects)
+library(ggplot2)
+library(dplyr)
+library(scales)
+
+plot_predictions(mod_logistic, condition = "MonthlyIncome", type = "prob", draw = FALSE) %>%
+  filter(group == "Yes") %>%
+  ggplot(aes(x = MonthlyIncome, y = estimate)) +
+  geom_ribbon(aes(ymin = conf.low, ymax = conf.high), alpha = 0.2, fill = "#E63946") +
+  geom_line(color = "#E63946", linewidth = 1) +
+  scale_y_continuous(labels = percent_format(accuracy = 1)) +
+  labs(
+    title = "Predicted Probability of Attrition by Monthly Income",
+    subtitle = "Shaded band shows 95% confidence interval",
+    x = "Monthly Income ($)",
+    y = "Predicted Probability of Leaving"
+  ) +
+  theme_minimal(base_size = 13) +
+  theme(
+    plot.title = element_text(face = "bold", size = 15),
+    plot.subtitle = element_text(color = "gray40")
+  )
+```
